@@ -11,12 +11,14 @@
 namespace tables{
 class hash_mapped_table : public table{
     public:
-        hash_mapped_table() = default;
+        explicit hash_mapped_table(std::string name);
         ~hash_mapped_table() = default;
         auto add(std::string key, std::string value) -> std::optional<table_error> override;
         auto override(std::string key, std::string value) -> void override;
         auto view(std::size_t count) -> table_view override;
+        auto get_name() -> std::string_view override;
     private:
+        std::string m_name;
         std::unordered_map<std::string, std::string> m_data;
 };
 }

@@ -10,6 +10,10 @@ namespace tables {
 class hash_mapped_table_test : public testing::Test
 {
     protected:
+        hash_mapped_table_test():
+            m_uut{"DEFAUTL_NAME"}
+        {
+        }
         hash_mapped_table m_uut;
         static constexpr std::size_t max_val = 10;
 
@@ -95,5 +99,11 @@ TEST_F(hash_mapped_table_test, test_override_existing_data){
 
     VALUE = std::string{"nevalue"};
     override_data(KEY, VALUE, 1);
+}
+
+TEST_F(hash_mapped_table_test, test_get_name){
+    const std::string name{"TBALE X"};
+    m_uut = hash_mapped_table(name);
+    EXPECT_EQ(name, m_uut.get_name());
 }
 }

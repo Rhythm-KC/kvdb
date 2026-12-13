@@ -5,6 +5,11 @@
 
 namespace tables
 {
+hash_mapped_table::hash_mapped_table(std::string name):
+    m_name{std::move(name)}
+{
+
+}
 
 auto hash_mapped_table::add(std::string key, std::string value) -> std::optional<table_error>{
     if (m_data.find(key) == m_data.cend())
@@ -29,4 +34,7 @@ auto hash_mapped_table::view(std::size_t count) -> table_view{
     return data_view;
 }
 
+auto hash_mapped_table::get_name() -> std::string_view{
+    return m_name;
+}
 }

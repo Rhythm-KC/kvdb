@@ -15,6 +15,7 @@ public:
     virtual auto add(std::string key, std::string value) -> std::optional<table_error> = 0;
     virtual auto override(std::string key, std::string value) -> void = 0;
     virtual auto view(std::size_t count) -> table_view = 0;
+    virtual auto get_name()-> std::string_view = 0;
 };
 }
 #endif
