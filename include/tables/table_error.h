@@ -8,7 +8,8 @@ namespace tables{
 enum class table_error : std::uint8_t
 {
     KEY_ALREADY_EXISTS,
-    TABEL_EXISTS
+    TABEL_EXISTS,
+    TABLE_NOT_FOUND
 };
 }
 #endif
