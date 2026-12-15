@@ -11,3 +11,4 @@ include(unit_test_helper)
 
 enable_testing()
 add_subdirectory(tables)
+add_subdirectory(parsing)
