@@ -1,5 +1,5 @@
+#include "core/instruction.h"
 #include "parsing/errors.h"
-#include "parsing/instruction.h"
 #include "parsing/parser.h"
 
 #include <gtest/gtest.h>
@@ -34,8 +34,8 @@ TEST_F(parser_test, test_parse_with_non_existing_command){
 TEST_F(parser_test, test_parse_create){
     auto result =  m_uut.parse(std::string{"create table"});
     EXPECT_TRUE(result.has_value());
-    const auto& cmd = std::get<create_instruction>(result->instruction);
-    EXPECT_EQ(cmd, create_instruction{"table"});
+    const auto& cmd = std::get<core::create_instruction>(result->instruction);
+    EXPECT_EQ(cmd, core::create_instruction{"table"});
 }
 
 TEST_F(parser_test, test_parse_create_with_too_many_args){
@@ -47,22 +47,22 @@ TEST_F(parser_test, test_parse_create_with_too_many_args){
 TEST_F(parser_test, test_parse_create_with_random_case_instruction){
     auto result =  m_uut.parse(std::string{"cReAte able"});
     EXPECT_TRUE(result.has_value());
-    const auto& cmd = std::get<create_instruction>(result->instruction);
-    EXPECT_EQ(cmd, create_instruction{"able"});
+    const auto& cmd = std::get<core::create_instruction>(result->instruction);
+    EXPECT_EQ(cmd, core::create_instruction{"able"});
 }
 
 TEST_F(parser_test, test_parse_write){
     auto result =  m_uut.parse(std::string{"write table key value"});
     EXPECT_TRUE(result.has_value());
-    const auto& cmd = std::get<write_instruction>(result->instruction);
-    EXPECT_EQ(cmd, write_instruction("table", "key", "value", false));
+    const auto& cmd = std::get<core::write_instruction>(result->instruction);
+    EXPECT_EQ(cmd, core::write_instruction("table", "key", "value", false));
 }
 //
 TEST_F(parser_test, test_parse_write_with_override){
     auto result =  m_uut.parse(std::string{"write table key value -o"});
     EXPECT_TRUE(result.has_value());
-    const auto& cmd = std::get<write_instruction>(result->instruction);
-    EXPECT_EQ(cmd, write_instruction("table", "key", "value", true));
+    const auto& cmd = std::get<core::write_instruction>(result->instruction);
+    EXPECT_EQ(cmd, core::write_instruction("table", "key", "value", true));
 }
 
 TEST_F(parser_test, test_parse_write_with_invalid_optinal_value){
@@ -80,8 +80,8 @@ TEST_F(parser_test, test_parse_write_with_multiple_value_after_optinal_value){
 TEST_F(parser_test, test_parse_view){
     auto result =  m_uut.parse(std::string{"view table"});
     EXPECT_TRUE(result.has_value());
-    const auto& cmd = std::get<view_instruction>(result->instruction);
-    EXPECT_EQ(cmd, view_instruction(std::nullopt, "table"));
+    const auto& cmd = std::get<core::view_instruction>(result->instruction);
+    EXPECT_EQ(cmd, core::view_instruction(std::nullopt, "table"));
 }
 
 TEST_F(parser_test, test_parse_view_with_count_value){
@@ -93,8 +93,8 @@ TEST_F(parser_test, test_parse_view_with_count_value){
 TEST_F(parser_test, test_parse_view_with_count){
     auto result =  m_uut.parse(std::string{"view table 11"});
     EXPECT_TRUE(result.has_value());
-    const auto& cmd = std::get<view_instruction>(result->instruction);
-    EXPECT_EQ(cmd, view_instruction(11, "table"));
+    const auto& cmd = std::get<core::view_instruction>(result->instruction);
+    EXPECT_EQ(cmd, core::view_instruction(11, "table"));
 }
 //
 TEST_F(parser_test, test_parse_view_with_negative_count){
@@ -106,7 +106,7 @@ TEST_F(parser_test, test_parse_view_with_negative_count){
 TEST_F(parser_test, test_exit){
     auto result =  m_uut.parse(std::string{"EXIT"});
     EXPECT_TRUE(result.has_value());
-    const auto& cmd = std::get<exit_instruction>(result->instruction);
-    EXPECT_EQ(cmd, exit_instruction{});
+    const auto& cmd = std::get<core::exit_instruction>(result->instruction);
+    EXPECT_EQ(cmd, core::exit_instruction{});
 }
 }

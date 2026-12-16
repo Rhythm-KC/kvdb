@@ -1,12 +1,10 @@
+#include "core/instruction.h"
 #include "parsing/parser.h"
 #include "parsing/errors.h"
-#include "parsing/instruction.h"
 
 #include <cctype>
 #include <charconv>
 #include <cstdint>
-#include <expected>
-#include <format>
 #include <optional>
 #include <print>
 #include <ranges>
@@ -14,7 +12,7 @@
 
 namespace parsing
 {
-auto parser::parse(const std::string &cmd) -> std::expected<Instruction, parser_error>
+auto parser::parse(const std::string &cmd) -> parsing_result
 {
     auto delim = std::string_view(" ");
     auto tokens = cmd
@@ -53,7 +51,7 @@ auto parser::parse(const std::string &cmd) -> std::expected<Instruction, parser_
     return {};
 }
 
-auto parser::parse_create(std::vector<std::string_view> &tokens) -> std::expected<Instruction, parser_error>
+auto parser::parse_create(std::vector<std::string_view> &tokens) -> parsing_result
 {
     auto table_data = tokens | std::views::drop(1) | std::views::take(1);
     auto optional = tokens | std::views::drop(2) | std::views::take(1);
@@ -62,10 +60,10 @@ auto parser::parse_create(std::vector<std::string_view> &tokens) -> std::expecte
     {
         return std::unexpected{parser_error{error_type::INCORRECT_ARGUMENTS, "Create only takes one argument for tablename"}};
     }
-    return Instruction{create_instruction{std::string{table_data[0]}}};
+    return core::Instruction{core::create_instruction{std::string{table_data[0]}}};
 }
 
-auto parser::parse_write(std::vector<std::string_view> &tokens) -> std::expected<Instruction, parser_error>
+auto parser::parse_write(std::vector<std::string_view> &tokens) -> parsing_result
 {
     auto table_data = tokens | std::views::drop(1) | std::views::take(3);
     auto optional = tokens | std::views::drop(4) | std::views::take(1);
@@ -79,9 +77,9 @@ auto parser::parse_write(std::vector<std::string_view> &tokens) -> std::expected
     {
         return std::unexpected{parser_error{error_type::UNEXPECTED_TOKEN, "Write only accepts one optional argument -o"}};
     }
-    return Instruction{write_instruction{std::string{table_data[0]}, std::string{table_data[1]}, std::string{table_data[2]}, is_override}};
+    return core::Instruction{core::write_instruction{std::string{table_data[0]}, std::string{table_data[1]}, std::string{table_data[2]}, is_override}};
 }
-auto parser::parse_view(std::vector<std::string_view> &tokens) -> std::expected<Instruction, parser_error>
+auto parser::parse_view(std::vector<std::string_view> &tokens) -> parsing_result
 {
     auto table_data = tokens | std::views::drop(1) | std::views::take(1);
     auto optional = tokens | std::views::drop(2) | std::views::take(1);
@@ -104,9 +102,9 @@ auto parser::parse_view(std::vector<std::string_view> &tokens) -> std::expected<
         }
         count = a;
     }
-    return Instruction{view_instruction{count, std::string{table_data[0]}}};
+    return core::Instruction{core::view_instruction{count, std::string{table_data[0]}}};
 }
-auto parser::parse_exit(std::vector<std::string_view> &tokens) -> std::expected<Instruction, parser_error>
+auto parser::parse_exit(std::vector<std::string_view> &tokens) -> parsing_result
 {
     auto table_data = tokens | std::views::drop(1) | std::ranges::to<std::vector<std::string>>();
 
@@ -114,7 +112,7 @@ auto parser::parse_exit(std::vector<std::string_view> &tokens) -> std::expected<
     {
         return std::unexpected{parser_error{error_type::INCORRECT_ARGUMENTS, "Exit does not take any arguments"}};
     }
-    return Instruction{exit_instruction{}};
+    return core::Instruction{core::exit_instruction{}};
 
 }
 }

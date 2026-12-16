@@ -1,19 +1,13 @@
-#ifndef PARSING__INSTRUCTION
-#define PARSING__INSTRUCTION
+#ifndef CORE__INSTRUCTION
+#define CORE__INSTRUCTION
+
 #include <cstdint>
 #include <optional>
+#include <string>
 #include <variant>
-#include <vector>
-
-namespace parsing{
-enum class type{
-    CREATE,
-    WIRTE,
-    VIEW,
-    EXIT
-};
 
 
+namespace core{
 struct create_instruction
 {
     std::string table_name;
@@ -54,11 +48,13 @@ struct exit_instruction{
     }
 };
 
+using all_instructions = std::variant<create_instruction,
+                                      view_instruction,
+                                      write_instruction,
+                                      exit_instruction>;
+
 struct Instruction{
-    std::variant<create_instruction,
-                 view_instruction,
-                 write_instruction,
-                 exit_instruction> instruction;
+     all_instructions instruction;
 };
 }
 
